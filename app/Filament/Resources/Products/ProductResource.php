@@ -32,6 +32,11 @@ class ProductResource extends Resource
         return ProductsTable::configure($table);
     }
 
+    public static function canDelete($record): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
     public static function getRelations(): array
     {
         return [

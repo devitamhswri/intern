@@ -2,6 +2,10 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class ProductForm
@@ -10,10 +14,15 @@ class ProductForm
     {
         return $schema
             ->components([
-                \Filament\Forms\Components\TextInput::make('name')->required()->maxLength(255),
-                \Filament\Forms\Components\TextInput::make('price')->numeric()->required(),
-                \Filament\Forms\Components\Textarea::make('description'),
-                \Filament\Forms\Components\Toggle::make('is_active')->default(true),
+                TextInput::make('name')->required()->maxLength(255),
+                TextInput::make('price')->numeric()->required(),
+                Textarea::make('description'),
+                Toggle::make('is_active')->default(true),
+                Select::make('category_id')
+                    ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->label('Category'),
             ]);
     }
 }
