@@ -30,6 +30,31 @@ class UserResource extends Resource
         return UsersTable::configure($table);
     }
 
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
+    public static function canCreate(): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
+    public static function canEdit($record): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
+    public static function canDelete($record): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
     public static function getRelations(): array
     {
         return [

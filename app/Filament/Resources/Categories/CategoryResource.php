@@ -30,7 +30,17 @@ class CategoryResource extends Resource
         return CategoriesTable::configure($table);
     }
 
+    public static function canEdit($record): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
     public static function canDelete($record): bool
+    {
+        return auth()->user()->role === 'admin';
+    }
+
+    public static function canDeleteAny(): bool
     {
         return auth()->user()->role === 'admin';
     }
