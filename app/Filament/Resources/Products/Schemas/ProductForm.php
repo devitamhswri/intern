@@ -16,6 +16,7 @@ class ProductForm
             ->components([
                 TextInput::make('name')->required()->maxLength(255),
                 TextInput::make('price')->numeric()->required(),
+                TextInput::make('stock')->numeric()->required()->default(0),
                 Textarea::make('description'),
                 Toggle::make('is_active')->default(true),
                 Select::make('category_id')
