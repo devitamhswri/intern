@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -24,6 +25,10 @@ class ProductForm
                     ->searchable()
                     ->preload()
                     ->label('Category'),
+                KeyValue::make('metadata')
+                    ->label('Spesifikasi Tambahan')
+                    ->keyLabel('Nama')
+                    ->valueLabel('Nilai'),
             ]);
     }
 }

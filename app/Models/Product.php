@@ -11,7 +11,7 @@ class Product extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['name', 'price', 'description', 'is_active', 'category_id', 'stock'];
+    protected $fillable = ['name', 'price', 'description', 'is_active', 'category_id', 'stock', 'metadata'];
 
     public function category()
     {
@@ -28,5 +28,12 @@ class Product extends Model
     public function scopeLowStock(Builder $query): Builder
     {
         return $query->where('stock', '<', 10)->where('is_active', true);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'metadata' => 'array',
+        ];
     }
 }
