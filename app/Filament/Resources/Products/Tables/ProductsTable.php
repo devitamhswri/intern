@@ -17,6 +17,7 @@ class ProductsTable
         return $table
             ->columns([
                 TextColumn::make('name')->searchable(),
+                TextColumn::make('sku')->searchable(),
                 TextColumn::make('formatted_price')->label('Price'),
                 TextColumn::make('stock'),
                 IconColumn::make('is_active')->boolean(),
