@@ -17,10 +17,14 @@ class ProductForm
             ->components([
                 TextInput::make('name')
                     ->required()
+                    ->minLength(3)
                     ->maxLength(255)
+                    ->regex('/[a-zA-Z]/')
                     ->validationMessages([
                         'required' => 'Nama produk wajib diisi.',
+                        'min' => 'Nama produk minimal 3 karakter.',
                         'max' => 'Nama produk maksimal 255 karakter.',
+                        'regex' => 'Nama produk harus mengandung huruf, tidak boleh hanya angka atau simbol.',
                     ]),
                 TextInput::make('sku')
                     ->required()
@@ -53,7 +57,12 @@ class ProductForm
                     ->relationship('category', 'name')
                     ->searchable()
                     ->preload()
-                    ->label('Category'),
+                    ->required()
+                    ->exists('categories', 'id')
+                    ->label('Category')
+                    ->validationMessages([
+                        'exists' => 'Kategori yang dipilih tidak ditemukan.',
+                    ]),
                 KeyValue::make('metadata')
                     ->label('Spesifikasi Tambahan')
                     ->keyLabel('Nama')
